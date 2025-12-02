@@ -2,6 +2,11 @@ import { useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from '../ui/Button.jsx';
 
+import { Link, NavLink } from "react-router-dom";
+
+// inside JSX
+
+
 function Navbar(){
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [coachingDropdownOpen, setCoachingDropdownOpen] = useState(false);
