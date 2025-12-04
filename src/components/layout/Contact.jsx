@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { Button } from '../ui/Button.jsx';
-// import { Input } from "@/components/ui/input";
-// import { Textarea } from "@/components/ui/textarea";
 import { useToast } from '../../hooks/usetoast.js';
-// import {
-//   Select,
-//   SelectContent,
-//   SelectItem,
-//   SelectTrigger,
-//   SelectValue,
-// } from "@/components/ui/select";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -93,10 +84,11 @@ const Contact = () => {
                 </label>
                 <input
                   id="firstName"
+                  name="firstName"
                   type="text"
                   value={formData.firstName}
                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  className="h-12"
+                  className="h-12 w-full rounded-md border border-border bg-input px-3 text-sm"
                   required
                 />
               </div>
@@ -105,12 +97,13 @@ const Contact = () => {
                 <label htmlFor="email" className="mb-2 block text-sm font-medium">
                   Email *
                 </label>
-                <Input
+                <input
                   id="email"
+                  name="email"
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="h-12"
+                  className="h-12 w-full rounded-md border border-border bg-input px-3 text-sm"
                   required
                 />
               </div>
@@ -119,12 +112,13 @@ const Contact = () => {
                 <label htmlFor="phone" className="mb-2 block text-sm font-medium">
                   Phone *
                 </label>
-                <Input
+                <input
                   id="phone"
+                  name="phone"
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="h-12"
+                  className="h-12 w-full rounded-md border border-border bg-input px-3 text-sm"
                   required
                 />
               </div>
@@ -133,30 +127,30 @@ const Contact = () => {
                 <label htmlFor="bestTime" className="mb-2 block text-sm font-medium">
                   Best Time for Contact
                 </label>
-                <Select
+                <select
+                  id="bestTime"
+                  name="bestTime"
                   value={formData.bestTime}
-                  onValueChange={(value) => setFormData({ ...formData, bestTime: value })}
+                  onChange={(e) => setFormData({ ...formData, bestTime: e.target.value })}
+                  className="h-12 w-full rounded-md border border-border bg-input px-3 text-sm"
                 >
-                  <SelectTrigger className="h-12">
-                    <SelectValue placeholder="Select a time" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="morning">Morning (6am - 12pm)</SelectItem>
-                    <SelectItem value="afternoon">Afternoon (12pm - 5pm)</SelectItem>
-                    <SelectItem value="evening">Evening (5pm - 9pm)</SelectItem>
-                  </SelectContent>
-                </Select>
+                  <option value="">Select a time</option>
+                  <option value="morning">Morning (6am - 12pm)</option>
+                  <option value="afternoon">Afternoon (12pm - 5pm)</option>
+                  <option value="evening">Evening (5pm - 9pm)</option>
+                </select>
               </div>
 
               <div>
                 <label htmlFor="inquiry" className="mb-2 block text-sm font-medium">
                   Tell Us About Your Goals
                 </label>
-                <Textarea
+                <textarea
                   id="inquiry"
+                  name="inquiry"
                   value={formData.inquiry}
                   onChange={(e) => setFormData({ ...formData, inquiry: e.target.value })}
-                  className="min-h-[120px] resize-none"
+                  className="min-h-[120px] w-full resize-none rounded-md border border-border bg-input px-3 py-2 text-sm"
                   placeholder="What are you looking to achieve?"
                 />
               </div>

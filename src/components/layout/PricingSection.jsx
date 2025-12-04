@@ -3,10 +3,10 @@ import { PricingCard } from '../PricingCard.jsx';
 
 function PricingSection() {
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-background -mt-19">
       <div className="max-w-6xl mx-auto px-6 text-center">
         <h1 className="text-4xl font-bold text-foreground mb-2">
-          Choose your Plan
+        Our Personal Training plans
         </h1>
         <p className="text-foreground/70 mb-12">
           Find the perfect plan tailored just for you.

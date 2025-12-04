@@ -15,7 +15,7 @@ function HeroReal(){
       <div className="container px-4 py-20">
         <div className="grid min-h-[80vh] items-center gap-12 lg:grid-cols-2">
           {/* Left Side - Text Content */}
-          <div className="flex flex-col justify-center space-y-8">
+          <div className="flex flex-col justify-center space-y-6">
             <h1 className="text-xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               TRANSFORM YOUR HEALTH. 
               <br />

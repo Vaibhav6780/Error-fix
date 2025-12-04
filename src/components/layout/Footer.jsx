@@ -1,4 +1,5 @@
 import { Instagram, Facebook, Youtube } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -21,21 +22,21 @@ function Footer() {
 
           <p className="text-sm leading-relaxed opacity-90 pt-2">
             Browns Plains, Queensland 4118, Australia <br />
-            <a href="tel:0414988364" className="hover:text-black transition">0414 988 364</a> <br />
-            <a href="mailto:info@disciplinefitness.com.au" className="hover:text-black transition">
+            <a href="tel:0414988364" className="transition hover:text-white hover:font-bold">0414 988 364</a> <br />
+            <a href="mailto:info@disciplinefitness.com.au" className="transition hover:text-white hover:font-bold">
               info@disciplinefitness.com.au
             </a>
           </p>
 
           {/* Social Icons */}
           <div className="flex gap-4 pt-2">
-            <a href="https://instagram.com/DisciplineFitnessCoach" target="_blank" className="hover:text-black transition">
+            <a href="https://instagram.com/DisciplineFitnessCoach" target="_blank" className="transition hover:text-white hover:font-bold">
               <Instagram size={26} />
             </a>
-            <a href="https://facebook.com/DisciplineFitnessCoach" target="_blank" className="hover:text-black transition">
+            <a href="https://facebook.com/DisciplineFitnessCoach" target="_blank" className="transition hover:text-white hover:font-bold">
               <Facebook size={26} />
             </a>
-            <a href="https://youtube.com/@DisciplineFitnessCoach" target="_blank" className="hover:text-black transition">
+            <a href="https://youtube.com/@DisciplineFitnessCoach" target="_blank" className="transition hover:text-white hover:font-bold">
               <Youtube size={26} />
             </a>
           </div>
@@ -48,19 +49,13 @@ function Footer() {
           </h3>
 
           <ul className="space-y-3 text-sm">
-            {[
-              "Personal Training",
-              "Online Personal Training",
-              "N.L.P & Mindset Coaching",
-              "Nutrition Coaching",
-              "NDIS Personal Trainer",
-              "Client Login",
-              "Apply Today",
-            ].map((item, i) => (
-              <li key={i}>
-                <a href="#" className="hover:text-black transition">{item}</a>
-              </li>
-            ))}
+            <li><Link to="/personal-training" className="transition hover:text-white hover:font-bold">Personal Training</Link></li>
+            <li><Link to="/online-personal-training" className="transition hover:text-white hover:font-bold">Online Personal Training</Link></li>
+            <li><Link to="/mindset-coaching" className="transition hover:text-white hover:font-bold">N.L.P & Mindset Coaching</Link></li>
+            <li><Link to="/nutrition-coaching" className="transition hover:text-white hover:font-bold">Nutrition Coaching</Link></li>
+            <li><Link to="/ndis-personal-trainer" className="transition hover:text-white hover:font-bold">NDIS Personal Trainer</Link></li>
+            <li><Link to="/client-login" className="transition hover:text-white hover:font-bold">Client Login</Link></li>
+            <li><Link to="/apply" className="transition hover:text-white hover:font-bold">Apply Today</Link></li>
           </ul>
         </div>
 
@@ -71,18 +66,12 @@ function Footer() {
           </h3>
 
           <ul className="space-y-3 text-sm">
-            {[
-              "Your Fitness Coach",
-              "Contact Us",
-              "Fitness News & Tips",
-              "Home",
-              "Privacy Policy",
-              "Terms & Conditions",
-            ].map((item, i) => (
-              <li key={i}>
-                <a href="#" className="hover:text-black transition">{item}</a>
-              </li>
-            ))}
+            <li><Link to="/personal-training" className="transition hover:text-white hover:font-bold">Your Fitness Coach</Link></li>
+            <li><Link to="/contact" className="transition hover:text-white hover:font-bold">Contact Us</Link></li>
+            <li><Link to="/blogs" className="transition hover:text-white hover:font-bold">Fitness News & Tips</Link></li>
+            <li><Link to="/" className="transition hover:text-white hover:font-bold">Home</Link></li>
+            <li><Link to="/privacy-policy" className="transition hover:text-white hover:font-bold">Privacy Policy</Link></li>
+            <li><Link to="/terms-and-conditions" className="transition hover:text-white hover:font-bold">Terms & Conditions</Link></li>
           </ul>
         </div>
 

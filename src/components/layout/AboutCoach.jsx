@@ -13,12 +13,10 @@ function AboutCoach() {
       {/* LEFT CONTENT */}
       <div className="relative z-10 text-foreground max-w-xl">
         <h1 className="text-5xl font-extrabold leading-tight mb-6">
-          Are you ready to{" "}
-          <span className="text-primary">
-            revolutionise
-          </span>{" "}
-          your fitness journey?
-        </h1>
+         About your Coach {" "}
+         </h1>
+          
+        
 
         <p className="text-lg opacity-80 leading-relaxed mb-5">
           As Brisbane South's premier personal trainer and a certified Master
