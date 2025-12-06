@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from '../ui/Button.jsx';
 import { useToast } from '../../hooks/usetoast.js';
+import mapplaceholder from '../../assets/mapplaceholder.jpg'
 
 const Contact = () => {
   const { toast } = useToast();
@@ -49,29 +50,53 @@ const Contact = () => {
 
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-12 lg:grid-cols-2">
-            {/* CTA Message */}
-            <div className="flex flex-col justify-center">
-              <h3 className="mb-4 text-3xl font-bold">Let's Start Your Journey</h3>
-              <p className="mb-6 text-lg leading-relaxed text-muted-foreground">
+            {/* CTA Message with address + clickable map */}
+            <div className="flex flex-col justify-start gap-4">
+              <h3 className="mb-1 text-3xl font-bold">Let's Start Your Journey</h3>
+              <p className="mb-2 text-lg leading-relaxed text-muted-foreground">
                 Take the first step towards transforming your body, mind, and lifestyle. Book
                 your free consultation and discover how our holistic coaching approach can help
                 you achieve lasting results.
               </p>
-              <ul className="space-y-4 text-muted-foreground">
-                <li className="flex items-start gap-3">
-                  <div className="mt-1 h-2 w-2 rounded-full bg-primary" />
-                  <span>Personalized assessment of your goals and current fitness level</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="mt-1 h-2 w-2 rounded-full bg-primary" />
-                  <span>Custom training and nutrition recommendations</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="mt-1 h-2 w-2 rounded-full bg-primary" />
-                  <span>No obligation - just a conversation about your transformation</span>
-                </li>
-              </ul>
+              
+              {/* Address block */}
+              <div className="mb-4 rounded-lg border border-border bg-muted p-4">
+                <h4 className="text-sm font-semibold">Location (Personal Training)</h4>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Thomas Farrell — Discipline Fitness Coach<br />
+                  Unit/Studio number, 123 Example St,<br />
+                  Browns Plains QLD 4118, Australia
+                </p>
+
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=discipline+fitness+coach+browns+plains"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+
+              {/* Clickable map image (opens Google Maps in new tab) */}
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=discipline+fitness+coach+browns+plains"
+                target="_blank"
+                rel="noreferrer"
+                className="group block w-full overflow-hidden rounded-lg border border-border"
+                aria-label="Open location in Google Maps"
+              >
+                <img
+                  src={mapplaceholder}
+                  alt="Map showing Discipline Fitness Coach location in Browns Plains"
+                  className="h-48 w-full object-cover transition-transform group-hover:scale-105"
+                  loading="lazy"
+                />
+              </a>
+
+
             </div>
+
 
             {/* Form */}
             <form

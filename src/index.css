@@ -1,6 +1,23 @@
+/* Tailwind Import */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*Font  */
+@font-face {
+  font-family: 'DAGGERSQUARE';
+  src: url('/fonts/DAGGERSQUARE.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'DAGGERSQUARE';
+  src: url('/fonts/DAGGERSQUAREOBLIQUE.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+}
+/*  Website root colors */
 @layer base {
   :root {
     --background: 0 0% 11%;
@@ -57,9 +74,11 @@
 }
 
 @layer base {
+  body {
   
 
-  body {
     @apply bg-background text-foreground;
   }
 }
+body { font-family: 'DAGGERSQUARE', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+

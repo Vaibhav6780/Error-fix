@@ -2,12 +2,19 @@ import React, { Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Navbar from "./components/layout/Navbar.jsx";
 import Footer from "./components/layout/Footer.jsx";
-
+import ScrollToTop from "./components/ui/ScrollToTop.jsx";
 
 const Home = React.lazy(() => import('./pages/Home.jsx'));
 const PersonalTraining = React.lazy(() => import("./pages/PersonalTraining.jsx"));
 const Testimonials= React.lazy(() => import("./pages/Testimonials.jsx"));
 const Blog= React.lazy(() => import("./pages/Blog.jsx"));
+const Privacypolicy= React.lazy(() => import("./pages/Privacypolicy.jsx"));
+const TermsAndConditions= React.lazy(() => import("./pages/TermsAndConditions.jsx"));
+const NLPAndFitness= React.lazy(() => import("./pages/NLPAndFitness.jsx"));
+const OnlineTraining= React.lazy(() => import("./pages/OnlineTraining.jsx"));
+
+const NutritionCoaching= React.lazy(() => import("./pages/NutritionCoaching.jsx"));
+const NDIS= React.lazy(() => import("./pages/NDIS.jsx"));
 function LayoutShell() {
   return (
     <>
@@ -25,8 +32,9 @@ function LayoutShell() {
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.VITE_BASENAME || "/"}>
+      <ScrollToTop />
       <Suspense
-        fallback={<div className="min-h-[60vh] flex items-center justify-center">Loading…</div>}
+        
       >
         <Routes>
           {/* LayoutShell provides Navbar + Footer and an Outlet for pages */}
@@ -38,9 +46,13 @@ export default function App() {
             <Route path="personal-training" element={<PersonalTraining />} />
             <Route path="Testimonials" element={<Testimonials />} />
             <Route path="blogs" element={<Blog />} />
-
-            
-            {/* fallback */}
+            <Route path="privacy-policy" element={<Privacypolicy />} />
+            <Route path="terms-conditions" element={<TermsAndConditions />} />
+             <Route path="nlp-fitness" element={<NLPAndFitness />} />
+             <Route path="online-training" element={<OnlineTraining />} />
+             <Route path="nutrition-coaching" element={<NutritionCoaching />} />            
+             <Route path="ndis" element={<NDIS />} /> 
+            {/* fallback  if not found*/}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

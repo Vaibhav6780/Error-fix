@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect} from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "../components/ui/Button.jsx";
@@ -58,7 +58,11 @@ const blogPosts = [
   },
 ];
 
-const Blog = () => {
+const Blog = () => 
+  {
+    useEffect(() => {
+    document.title = "Blogs | Discipline Fitness Coach";
+  }, []);
   const [visiblePosts, setVisiblePosts] = useState(6);
 
   const loadMore = () => {

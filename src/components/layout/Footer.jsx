@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Youtube } from "lucide-react";
+import { Instagram, Facebook, Youtube,Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function Footer() {
@@ -6,7 +6,7 @@ function Footer() {
     <section className="bg-primary w-full py-16 px-6 text-white">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-20">
 
-        {/* COLUMN 1 */}
+        
         <div className="space-y-4">
           <h3 className="text-xl font-bold tracking-wider">
             THE DISCIPLINE FITNESS COACH ©
@@ -30,9 +30,13 @@ function Footer() {
 
           {/* Social Icons */}
           <div className="flex gap-4 pt-2">
+            <a href="https://www.linkedin.com/in/disciplinefitnesscoach/" target="_blank" className="transition hover:text-white hover:font-bold">
+              <Linkedin size={26} />
+            </a>
             <a href="https://instagram.com/DisciplineFitnessCoach" target="_blank" className="transition hover:text-white hover:font-bold">
               <Instagram size={26} />
             </a>
+
             <a href="https://facebook.com/DisciplineFitnessCoach" target="_blank" className="transition hover:text-white hover:font-bold">
               <Facebook size={26} />
             </a>
@@ -67,11 +71,11 @@ function Footer() {
 
           <ul className="space-y-3 text-sm">
             <li><Link to="/personal-training" className="transition hover:text-white hover:font-bold">Your Fitness Coach</Link></li>
-            <li><Link to="/contact" className="transition hover:text-white hover:font-bold">Contact Us</Link></li>
+            <li><Link to="/home" className="transition hover:text-white hover:font-bold">Contact Us</Link></li>
             <li><Link to="/blogs" className="transition hover:text-white hover:font-bold">Fitness News & Tips</Link></li>
             <li><Link to="/" className="transition hover:text-white hover:font-bold">Home</Link></li>
             <li><Link to="/privacy-policy" className="transition hover:text-white hover:font-bold">Privacy Policy</Link></li>
-            <li><Link to="/terms-and-conditions" className="transition hover:text-white hover:font-bold">Terms & Conditions</Link></li>
+            <li><Link to="/terms&conditions" className="transition hover:text-white hover:font-bold">Terms & Conditions</Link></li>
           </ul>
         </div>
 

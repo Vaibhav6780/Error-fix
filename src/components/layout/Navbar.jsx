@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from '../ui/Button.jsx';
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import DFC_LOGO from '../../assets/DFC_LOGO.avif'
 
 function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -42,14 +43,28 @@ function Navbar() {
   const handleCoachingClick = (item) => {
     if (item === "Personal Training") {
       navigate("/personal-training");
-      setCoachingDropdownOpen(false);
-      setMobileMenuOpen(false);
-      return;
     }
-    // for other items, scroll to #coaching on home
-    goHomeAndScroll("coaching");
+    else if (item === "Online Training") {
+      navigate("/online-training");
+    }
+    else if (item === "Nutrition Coaching") {
+      navigate("/nutrition-coaching"); 
+    }
+    else if (item === "NLP & Mindset") {
+      navigate("/nlp-fitness");
+    }
+    else if (item === "NDIS Support") {
+      navigate("/ndis"); 
+    }
+    else {
+      // fallback → scroll to home coaching section
+      goHomeAndScroll("coaching");
+    }
+
     setCoachingDropdownOpen(false);
+    setMobileMenuOpen(false);
   };
+
 
   // Route navigations for Blog / Testimonials
   const goToRoute = (path) => {
@@ -72,7 +87,11 @@ function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2" onClick={() => goHomeAndScroll()}>
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary">
-            <span className="text-lg font-bold text-primary-foreground">DFC</span>
+            <img
+              src={DFC_LOGO}
+              alt="Disciplinefitnesscoach"
+              className="h-full w-full object-cover"
+            />
           </div>
           <span className="hidden text-sm font-semibold sm:inline-block">
             Discipline Fitness Coach
@@ -178,6 +197,18 @@ function Navbar() {
               className="text-left text-sm font-medium transition-colors hover:text-primary"
             >
               Coaching
+            </button>
+            <button
+              onClick={() => { navigate("/Online-Training"); setMobileMenuOpen(false); }}
+              className="text-left text-sm font-medium transition-colors hover:text-primary"
+            >
+              Online Training
+            </button>
+            <button
+              onClick={() => { navigate("/ndis"); setMobileMenuOpen(false); }}
+              className="text-left text-sm font-medium transition-colors hover:text-primary"
+            >
+             NDIS Support
             </button>
 
             <button

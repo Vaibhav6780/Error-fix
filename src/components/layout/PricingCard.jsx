@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "./ui/Button.jsx"; 
+import { Button } from "../ui/Button.jsx"; 
 import { Check } from "lucide-react";
 export function PricingCard({
   title,

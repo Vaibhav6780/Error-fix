@@ -7,7 +7,7 @@ const About = () => {
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-12 text-center text-4xl font-bold sm:text-5xl">
             Thomas Farrell: The{" "}
-            <span className="text-primary">Discipline Fitness Coach</span>
+            <span className="text-primary italic ">Discipline Fitness Coach</span>
           </h2>
 
           <div className="grid gap-8 md:grid-cols-2">
@@ -15,7 +15,7 @@ const About = () => {
             <div className="space-y-4">
               <p className="text-lg leading-relaxed text-muted-foreground">
                 With a{" "}
-                <span className="font-semibold text-foreground">
+                <span className=" font-semibold text-foreground">
                   holistic, functional, and dynamic approach
                 </span>
                 , Thomas Farrell brings over a decade of expertise in
@@ -39,7 +39,7 @@ const About = () => {
                 <div className="text-center">
                   <div className="mb-2 text-5xl font-bold text-primary">10+</div>
                   <div className="text-xl font-semibold">Years of Experience</div>
-                  <div className="mt-2 text-sm text-muted-foreground">
+                  <div className="mt-2 text-sm text-muted-foreground italic ">
                     Dedicated to holistic transformation
                   </div>
                 </div>

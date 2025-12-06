@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useEffect } from "react";
 import { Button } from "../components/ui/Button.jsx";
 import TestimonialCard from "../components/layout/TestimonialCard.jsx";
+import Contact from "../components/layout/Contact.jsx";
 
 const transformations = [
   {
@@ -55,11 +56,20 @@ const transformations = [
 ];
 
 const Testimonials = () => {
+  useEffect(() => {
+    document.title = "Testmonials | Discipline Fitness Coach";
+  }, []);
+  const scrolltoSection = (ID) => {
+    const element = document.getElementById(ID);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
   return (
     <div className="min-h-screen bg-background">
-      
+
       {/* Header */}
-     
+
 
       {/* Hero Section */}
       <section className="py-16 lg:py-24">
@@ -68,7 +78,7 @@ const Testimonials = () => {
             Real Stories, <span className="text-primary">Real Results</span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            These are real transformations from real people who committed to change. 
+            These are real transformations from real people who committed to change.
             Every journey is unique, but discipline is the common thread.
           </p>
         </div>
@@ -93,20 +103,23 @@ const Testimonials = () => {
               Ready to Write <span className="text-primary">Your Story?</span>
             </h2>
             <p className="mx-auto mb-8 max-w-xl text-muted-foreground">
-              Your transformation is waiting. Book a free consultation and let's create a plan 
+              Your transformation is waiting. Book a free consultation and let's create a plan
               that works for your life, your goals, and your schedule.
             </p>
-            <Link to="/#contact">
-              <Button variant="hero" size="xl">
-                Start Your Transformation
-              </Button>
-            </Link>
+
+            <Button
+              variant="hero"
+              size="xl"
+              onClick={() => scrolltoSection("Contact")}
+            >
+              Start Your Transformation
+            </Button>
+
           </div>
         </div>
       </section>
+      <div id="Contact"> <Contact /></div>
 
-     
-      
     </div>
   );
 };
