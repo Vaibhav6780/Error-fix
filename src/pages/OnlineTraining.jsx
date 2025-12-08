@@ -10,9 +10,7 @@ import {
   Users,
   Check,
 } from "lucide-react";
-import { Button } from "../components/ui/Button.jsx"; // ensure this casing/path matches your project
-
-// Program images - put these three files in src/assets or adjust the paths to your storage
+import { Button } from "../components/ui/Button.jsx"; 
 import StarterImg from "../assets/AboutThomass.png";
 import StandardImg from "../assets/AboutThomass.png";
 import AdvancedImg from "../assets/AboutThomass.png";

@@ -75,7 +75,7 @@ function Footer() {
             <li><Link to="/blogs" className="transition hover:text-white hover:font-bold">Fitness News & Tips</Link></li>
             <li><Link to="/" className="transition hover:text-white hover:font-bold">Home</Link></li>
             <li><Link to="/privacy-policy" className="transition hover:text-white hover:font-bold">Privacy Policy</Link></li>
-            <li><Link to="/terms&conditions" className="transition hover:text-white hover:font-bold">Terms & Conditions</Link></li>
+            <li><Link to="/terms-conditions" className="transition hover:text-white hover:font-bold">Terms & Conditions</Link></li>
           </ul>
         </div>
 

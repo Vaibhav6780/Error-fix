@@ -8,13 +8,13 @@ const TermsAndConditions = () => {
     document.title = "Terms & Conditions — Discipline Fitness Coach";
   }, []);
 
-  const handleDownload = () => {
-    window.open("/docs/terms-and-conditions.pdf", "_blank");
-  };
+  // const handleDownload = () => {
+  //   window.open("/docs/terms-and-conditions.pdf", "_blank");
+  // };
 
-  const handlePrint = () => {
-    window.print();
-  };
+  // const handlePrint = () => {
+  //   window.print();
+  // };
 
   return (
     <div className="min-h-screen bg-background">
@@ -35,7 +35,7 @@ const TermsAndConditions = () => {
           </header>
 
           {/* Action Buttons */}
-          <div className="mb-8 flex justify-center gap-4">
+          {/* <div className="mb-8 flex justify-center gap-4">
             <Button onClick={handlePrint} variant="outline" className="gap-2">
               <Printer className="h-4 w-4" />
               Print
@@ -44,7 +44,7 @@ const TermsAndConditions = () => {
               <Download className="h-4 w-4" />
               Download PDF
             </Button>
-          </div>
+          </div> */}
 
           {/* Content */}
           <article className="space-y-8 text-sm leading-relaxed text-foreground">
@@ -217,7 +217,7 @@ const TermsAndConditions = () => {
               <p>For any questions about our Terms and Conditions, please contact us:</p>
               <ul className="mt-2 space-y-1 pl-4">
                 <li><strong>Email:</strong> info@disciplinefitness.com.au</li>
-                <li><strong>Phone:</strong> Available upon request</li>
+                <li><strong>Phone:</strong> 0414 988 364</li>
               </ul>
             </section>
 

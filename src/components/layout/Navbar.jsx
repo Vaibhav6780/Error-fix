@@ -161,7 +161,7 @@ function Navbar() {
             size="sm"
             className="hidden md:inline-flex"
           >
-            Book a Call
+            Book a Free Consultation
           </Button>
 
           <button
