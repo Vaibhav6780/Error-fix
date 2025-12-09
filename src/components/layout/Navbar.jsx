@@ -34,7 +34,7 @@ export default function Navbar() {
     } else {
       navigate("/");
       // small delay for component mount before scrolling
-      setTimeout(doScroll, 160);
+      setTimeout(doScroll, 161);
     }
     setMobileMenuOpen(false);
   };
