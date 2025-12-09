@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Monitor,
   Video,
@@ -10,18 +11,26 @@ import {
   Users,
   Check,
 } from "lucide-react";
+<<<<<<< HEAD
 import { Button } from "../components/ui/Button.jsx"; 
+=======
+import { Button } from "../components/ui/Button.jsx";
+
+// Program images - adjust the paths if needed
+>>>>>>> dcf44b2 (Finalizing everything)
 import StarterImg from "../assets/AboutThomass.png";
 import StandardImg from "../assets/AboutThomass.png";
 import AdvancedImg from "../assets/AboutThomass.png";
 
 const OnlineTraining = () => {
+  const navigate = useNavigate();
   useEffect(() => {
     document.title = "Online Training | Discipline Fitness Coach";
   }, []);
 
+  // Navigate to home and pass state to scroll to contact section
   const scrollToContact = () => {
-    window.location.href = "/contact";
+    navigate("/", { state: { scrollTo: "contact" } });
   };
 
   const programs = [

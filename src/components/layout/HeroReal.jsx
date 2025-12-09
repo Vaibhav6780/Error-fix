@@ -1,12 +1,17 @@
 import { Button } from '../ui/Button.jsx';
 import heroImage from '../../assets/AboutThomass.png';
 import heroImageAI from '../../assets/hero-fitness.jpg';
+import { useNavigate } from 'react-router-dom';
 function HeroReal() {
+  const navigate =useNavigate();
   const scrolltoSection = (ID) => {
     const element = document.getElementById(ID);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
+  };
+  const scrollToContact = () => {
+    navigate("/", { state: { scrollTo: "contact" } });
   };
   return (
     <section
@@ -18,18 +23,18 @@ function HeroReal() {
           {/* Left Side - Text Content */}
           <div className="flex flex-col justify-center space-y-6">
             <h1 className=" text-xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              TRANSFORM YOUR HEALTH..
+              TRANSFORM YOUR HEALTH
               <br />
               UNLOCK YOUR POTENTIAL
 
             </h1>
-            <p className="italic text-xl text-muted-foreground sm:text-2xl">
+            <p className="text-xl text-muted-foreground sm:text-2xl">
               Personal Training and Holistic Coaching that builds strength, mindset, and
               sustainable routine.
             </p>
             <div>
               <Button
-                onClick={() => scrollToSection("contact")}
+                onClick={() => scrollToContact("contact")}
                 variant="hero"
                 size="xl"
                 className="group relative left-50"

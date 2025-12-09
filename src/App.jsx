@@ -12,6 +12,8 @@ const Privacypolicy= React.lazy(() => import("./pages/Privacypolicy.jsx"));
 const TermsAndConditions= React.lazy(() => import("./pages/TermsAndConditions.jsx"));
 const NLPAndFitness= React.lazy(() => import("./pages/NLPAndFitness.jsx"));
 const OnlineTraining= React.lazy(() => import("./pages/OnlineTraining.jsx"));
+const ClientLogin= React.lazy(() => import("./pages/ClientLogin.jsx"));
+const AboutThomas= React.lazy(() => import("./pages/AboutThomas.jsx"));
 
 const NutritionCoaching= React.lazy(() => import("./pages/NutritionCoaching.jsx"));
 const NDIS= React.lazy(() => import("./pages/NDIS.jsx"));
@@ -52,6 +54,9 @@ export default function App() {
              <Route path="online-training" element={<OnlineTraining />} />
              <Route path="nutrition-coaching" element={<NutritionCoaching />} />            
              <Route path="ndis" element={<NDIS />} /> 
+             <Route path="client-login" element={<ClientLogin />} />
+             <Route path="about" element={<AboutThomas />} />
+
             {/* fallback  if not found*/}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

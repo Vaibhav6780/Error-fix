@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Heart,
   Shield,
@@ -25,15 +25,14 @@ import Success3 from "../assets/DFC_LOGO.avif";
 import LargeFeature from "../assets/DFC_LOGO.avif";
 
 const NDIS = () => {
+  const navigate=useNavigate();
   useEffect(() => {
     document.title = "NDIS Personal Training | Discipline Fitness Coach";
   }, []);
-
-  const [openFaq, setOpenFaq] = useState(null);
-
-  const scrollToContact = () => {
-    window.location.href = "/#contact?subject=NDIS";
+const scrollToContact = () => {
+    navigate("/", { state: { scrollTo: "contact" } });
   };
+  const [openFaq, setOpenFaq] = useState(null);
 
   const services = [
     {
@@ -172,7 +171,6 @@ const NDIS = () => {
             <h3 className="text-3xl font-bold">OUR SUCCESS STORIES</h3>
           </div>
 
-          {/* three red placeholders / story cards below as in screenshot */}
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <div className="h-40 rounded-lg bg-red-500 shadow" style={{ minHeight: 160 }}>
               <img src={Success1} alt="success 1" className="w-full h-full object-cover rounded-lg"  />

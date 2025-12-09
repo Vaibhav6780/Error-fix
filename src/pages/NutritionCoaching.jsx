@@ -17,17 +17,19 @@ import { Button } from "../components/ui/Button.jsx";
 import StarterImg from "../assets/AboutThomass.png";
 import StandardImg from "../assets/AboutThomass.png";
 import AdvancedImg from "../assets/AboutThomass.png";
+import { useNavigate } from "react-router-dom";
 
 function NutritionCoaching() {
+  const navigate=useNavigate();
   useEffect(() => {
     document.title = "Nutrition Coaching — Discipline Fitness Coach";
   }, []);
 
   const [openFaq, setOpenFaq] = useState(null);
 
+  
   const scrollToContact = () => {
-    // If using react-router in-app, prefer navigate('/#contact') using useNavigate
-    window.location.href = "/#contact";
+    navigate("/", { state: { scrollTo: "contact" } });
   };
 
   const benefits = [

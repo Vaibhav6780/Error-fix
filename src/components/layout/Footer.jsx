@@ -54,10 +54,10 @@ function Footer() {
 
           <ul className="space-y-3 text-sm">
             <li><Link to="/personal-training" className="transition hover:text-white hover:font-bold">Personal Training</Link></li>
-            <li><Link to="/online-personal-training" className="transition hover:text-white hover:font-bold">Online Personal Training</Link></li>
-            <li><Link to="/mindset-coaching" className="transition hover:text-white hover:font-bold">N.L.P & Mindset Coaching</Link></li>
+            <li><Link to="/online-training" className="transition hover:text-white hover:font-bold">Online Personal Training</Link></li>
+            <li><Link to="/nlp-fitness" className="transition hover:text-white hover:font-bold">N.L.P & Mindset Coaching</Link></li>
             <li><Link to="/nutrition-coaching" className="transition hover:text-white hover:font-bold">Nutrition Coaching</Link></li>
-            <li><Link to="/ndis-personal-trainer" className="transition hover:text-white hover:font-bold">NDIS Personal Trainer</Link></li>
+            <li><Link to="/ndis" className="transition hover:text-white hover:font-bold">NDIS Personal Trainer</Link></li>
             <li><Link to="/client-login" className="transition hover:text-white hover:font-bold">Client Login</Link></li>
             <li><Link to="/apply" className="transition hover:text-white hover:font-bold">Apply Today</Link></li>
           </ul>

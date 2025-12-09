@@ -18,7 +18,7 @@ const TermsAndConditions = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      
+
       <main className="py-16">
         <div className="container mx-auto max-w-3xl px-4">
           {/* Header */}
@@ -232,7 +232,7 @@ const TermsAndConditions = () => {
           </article>
         </div>
       </main>
-      
+
     </div>
   );
 };

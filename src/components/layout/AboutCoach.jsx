@@ -16,7 +16,6 @@ function AboutCoach() {
          About your Coach {" "}
          </h1>
           
-        
 
         <p className="text-lg opacity-80 leading-relaxed mb-5">
           As Brisbane South's premier personal trainer and a certified Master
@@ -39,37 +38,35 @@ function AboutCoach() {
         {/* Social links */}
         <div className="flex items-center gap-6 mt-6">
           <a
-            href="#"
+            href="https://www.linkedin.com/in/disciplinefitnesscoach/"
+            target="_blank"
+            className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
+          >
+            <Linkedin className="w-5 h-5" /> LinkedIn
+          </a>
+            <a
+            href="https://www.instagram.com/disciplinefitnesscoach/"
+            target="_blank"
+            className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
+          >
+            <Instagram className="w-5 h-5" /> Instagram
+          </a>
+          <a
+            href="https://www.facebook.com/DisciplineFitnessCoach/"
+            target="_blank"
             className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
           >
             <Facebook className="w-5 h-5" /> Facebook
           </a>
 
-          <a
-            href="#"
-            className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
-          >
-            <Twitter className="w-5 h-5" /> X
-          </a>
+          
 
-          <a
-            href="#"
-            className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
-          >
-            <Linkedin className="w-5 h-5" /> LinkedIn
-          </a>
-
-          <a
-            href="#"
-            className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
-          >
-            <Instagram className="w-5 h-5" /> Instagram
-          </a>
+        
         </div>
 
         {/* About Me Button */}
         <a
-          href="#"
+          href="about"
           className="
             inline-block mt-10 px-6 py-3 rounded-xl text-primary-foreground 
             bg-primary hover:bg-primary/90 shadow-lg hover:shadow-[0_0_20px_var(--shadow-glow)] 
