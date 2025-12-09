@@ -11,13 +11,7 @@ import {
   Users,
   Check,
 } from "lucide-react";
-<<<<<<< HEAD
-import { Button } from "../components/ui/Button.jsx"; 
-=======
 import { Button } from "../components/ui/Button.jsx";
-
-// Program images - adjust the paths if needed
->>>>>>> dcf44b2 (Finalizing everything)
 import StarterImg from "../assets/AboutThomass.png";
 import StandardImg from "../assets/AboutThomass.png";
 import AdvancedImg from "../assets/AboutThomass.png";
