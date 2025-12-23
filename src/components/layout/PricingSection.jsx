@@ -48,7 +48,7 @@ function PricingSection() {
 
   return (
     <section className="border-t border-border bg-card/50 py-20">
-      <div className="container mx-auto px-4">
+      <div className="layout-wrapper">
         {/* Section Heading */}
         <h2 className="mb-4 text-center text-3xl font-bold text-foreground">
           Our Personal Training <span className="text-primary">Plans</span>
@@ -60,7 +60,7 @@ function PricingSection() {
         {/* Pricing Cards */}
         <div className="grid gap-8 md:grid-cols-3">
           {plans.map((plan) => (
-            <div
+            <div  
               key={plan.title}
               className={`relative rounded-2xl border p-6 shadow-[var(--shadow-elevated)] transition-shadow hover:shadow-[var(--shadow-glow)] ${
                 plan.popular ? "border-primary bg-card" : "border-border bg-card"

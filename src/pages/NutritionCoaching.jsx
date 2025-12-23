@@ -59,7 +59,7 @@ function NutritionCoaching() {
     },
   ];
 
-  const programs = [
+  const plans = [
     {
       name: "Starter",
       price: "$149",
@@ -135,7 +135,7 @@ function NutritionCoaching() {
     <div className="min-h-screen bg-background">
       {/* Hero - styled same as Online Training you showed */}
       <section className="border-b border-border py-20">
-        <div className="container mx-auto px-4">
+        <div className="layout-wrapper">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
@@ -173,7 +173,7 @@ function NutritionCoaching() {
 
       {/* Benefits */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
+        <div className="layout-wrapper">
           <h2 className="mb-12 text-center text-3xl font-bold text-foreground">
             Why Choose Our <span className="text-primary">Nutrition Coaching</span>
           </h2>
@@ -194,73 +194,72 @@ function NutritionCoaching() {
         </div>
       </section>
 
-      {/* Programs with images */}
-      <section className="border-t border-border bg-card/50 py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="mb-4 text-center text-3xl font-bold text-foreground">
-            Choose Your <span className="text-primary">Program</span>
-          </h2>
-          <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-            Select the nutrition coaching tier that fits your goals and commitment level
-          </p>
+   
+     
+<section className="border-t border-border bg-card/50 py-20">
+      <div className="layout-wrapper">
+        {/* Section Heading */}
+        <h2 className="mb-4 text-center text-3xl font-bold text-foreground">
+           Choose Your <span className="text-primary">Nutrition Program</span>
+        </h2>
+        <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
+          Select the nutrition coaching tier that fits your goals and commitment level
+        </p>
 
-          <div className="grid gap-8 md:grid-cols-3">
-            {programs.map((program) => (
-              <div
-                key={program.name}
-                className={`relative overflow-hidden rounded-2xl border p-0 shadow-[var(--shadow-elevated)] transition-shadow hover:shadow-[var(--shadow-glow)] ${
-                  program.popular ? "border-primary bg-card" : "border-border bg-card"
-                }`}
-              >
-                {/* Program image */}
-                <div className="h-44 w-full overflow-hidden bg-gray-50">
-                  <img
-                    src={program.img}
-                    alt={`${program.name} plan`}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-[50%_10%]"
-                    // object-position 50% 10% biases crop to upper chest/face — tweak as needed
-                  />
+        {/* Pricing Cards */}
+        <div className="grid gap-8 md:grid-cols-3">
+          {plans.map((plan) => (
+            <div  
+              key={plan.title}
+              className={`relative rounded-2xl border p-6 shadow-[var(--shadow-elevated)] transition-shadow hover:shadow-[var(--shadow-glow)] ${
+                plan.popular ? "border-primary bg-card" : "border-border bg-card"
+              }`}
+            >
+              {plan.popular && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-semibold text-primary-foreground">
+                  Most Popular
+                </div>
+              )}
+
+              <div className="mb-4 text-center">
+                <h3 className="text-xl font-bold text-foreground">{plan.title}</h3>
+
+                <div className="mt-2">
+                  <span className="text-3xl font-bold text-primary">{plan.price}</span>
+                  <span className="text-muted-foreground">{plan.period}</span>
                 </div>
 
-                <div className="p-6">
-                  {program.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-semibold text-primary-foreground">
-                      Most Popular
-                    </div>
-                  )}
-
-                  <div className="mb-4 text-center mt-2">
-                    <h3 className="text-xl font-bold text-foreground">{program.name}</h3>
-                    <div className="mt-2">
-                      <span className="text-3xl font-bold text-primary">{program.price}</span>
-                      <span className="ml-2 text-muted-foreground">{program.period}</span>
-                    </div>
-                    <p className="mt-2 text-sm text-muted-foreground">{program.description}</p>
-                  </div>
-
-                  <ul className="mb-6 space-y-3">
-                    {program.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-sm">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                        <span className="text-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Button onClick={scrollToContact} variant={program.popular ? "hero" : "outline"} className="w-full">
-                    Get Started
-                  </Button>
-                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {plan.description}
+                </p>
               </div>
-            ))}
-          </div>
+
+              {/* Features */}
+              <ul className="mb-6 space-y-3">
+                {plan.features.map((feature, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="text-foreground">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* CTA */}
+              <Button
+                variant={plan.popular ? "hero" : "outline"}
+                className="w-full"
+              >
+                Get Started
+              </Button>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* Testimonial */}
       <section className="border-t border-border py-16">
-        <div className="container mx-auto max-w-3xl px-4 text-center">
+        <div className=" layout-wrapper text-center">
           <blockquote className="text-lg italic text-muted-foreground">
             "Thomas's nutrition coaching completely changed my relationship with food. I lost 15kg and have kept it off for over a year. The education I received means I now understand how to fuel my body properly."
           </blockquote>
@@ -270,7 +269,7 @@ function NutritionCoaching() {
 
       {/* FAQ */}
       <section className="border-t border-border bg-card/50 py-16">
-        <div className="container mx-auto max-w-2xl px-4">
+        <div className=" layout-wrapper">
           <h2 className="mb-8 text-center text-3xl font-bold text-foreground">
             Frequently Asked <span className="text-primary">Questions</span>
           </h2>

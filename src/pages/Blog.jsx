@@ -1,69 +1,40 @@
-import { useState, useEffect} from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useState, useEffect } from "react";
 import { Button } from "../components/ui/Button.jsx";
 import BlogCard from "../components/layout/BlogCard.jsx";
+import { client } from "../lib/sanityClient.js";
+import { urlFor } from "../lib/imageBuilder.js";
+import { PortableText } from "@portabletext/react";
+import { useParams } from "react-router-dom";
 
+const BLOG_QUERY = `
+*[_type == "post"]
+| order(publishedAt desc){
+  _id,
+  title,
+  slug,
+  excerpt,
+  mainImage,
+  publishedAt,
+  "author": author->name
+}
+`;
 
-const featuredPost = {
-  image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
-  title: "The Complete Guide to Building Sustainable Fitness Habits",
-  excerpt: "Discover the science-backed strategies for creating lasting fitness routines. Learn how discipline, not motivation, becomes the foundation for transforming your body and mind. This comprehensive guide covers everything from goal setting to overcoming plateaus.",
-  author: "Thomas Farrell",
-  date: "Dec 1, 2024",
-};
-
-const blogPosts = [
-  {
-    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80",
-    title: "5 Morning Routines That Will Change Your Life",
-    excerpt: "Start your day with intention and watch how it transforms your entire life.",
-    author: "Thomas Farrell",
-    date: "Nov 28, 2024",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80",
-    title: "Nutrition Myths Debunked: What Science Really Says",
-    excerpt: "Separating fact from fiction in the world of fitness nutrition.",
-    author: "Thomas Farrell",
-    date: "Nov 25, 2024",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80",
-    title: "The Power of Mindset in Physical Transformation",
-    excerpt: "How your mental approach determines your physical results.",
-    author: "Thomas Farrell",
-    date: "Nov 22, 2024",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1581009146145-b5ef050c149a?w=600&q=80",
-    title: "Progressive Overload: The Key to Continuous Growth",
-    excerpt: "Understanding the fundamental principle behind muscle building.",
-    author: "Thomas Farrell",
-    date: "Nov 18, 2024",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80",
-    title: "Recovery: The Most Underrated Part of Training",
-    excerpt: "Why rest days are just as important as training days.",
-    author: "Thomas Farrell",
-    date: "Nov 15, 2024",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1598971457999-ca4ef48a9a71?w=600&q=80",
-    title: "Building Strength at Any Age: It's Never Too Late",
-    excerpt: "Age is just a number when it comes to getting stronger.",
-    author: "Thomas Farrell",
-    date: "Nov 12, 2024",
-  },
-];
-
-const Blog = () => 
-  {
-    useEffect(() => {
+const Blog = () => {
+  useEffect(() => {
     document.title = "Blogs | Discipline Fitness Coach";
   }, []);
+
+  const [posts, setPosts] = useState([]);
   const [visiblePosts, setVisiblePosts] = useState(6);
+  useEffect(() => {
+  client.fetch(BLOG_QUERY).then((data) => {
+    console.log("SANITY BLOG DATA:", data);
+    setPosts(data);
+  }).catch(console.error);
+}, []);
+  useEffect(() => {
+    client.fetch(BLOG_QUERY).then(setPosts).catch(console.error);
+  }, []);
 
   const loadMore = () => {
     setVisiblePosts((prev) => prev + 3);
@@ -71,10 +42,7 @@ const Blog = () =>
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      
-
-      {/* Hero Section */}
+      {/* HERO */}
       <section className="py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">
@@ -86,23 +54,46 @@ const Blog = () =>
             </p>
           </div>
 
-          {/* Featured Post */}
-          <BlogCard {...featuredPost} featured />
+          {/* FEATURED POST */}
+          {posts.length > 0 && posts[0].mainImage && (
+            <BlogCard
+              featured
+              image={urlFor(posts[0].mainImage).width(1200).url()}
+              title={posts[0].title}
+              excerpt={posts[0].excerpt}
+              author={posts[0].author || "Discipline Fitness"}
+              date={new Date(posts[0].publishedAt).toLocaleDateString()}
+              link={`/blog/${posts[0].slug.current}`}
+            />
+          )}
         </div>
       </section>
 
-      {/* Recent Posts Grid */}
+      {/* GRID */}
       <section className="pb-16 lg:pb-24">
         <div className="container mx-auto px-4">
           <h2 className="mb-8 text-2xl font-bold">Recent Articles</h2>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.slice(0, visiblePosts).map((post, index) => (
-              <BlogCard key={index} {...post} />
-            ))}
+            {posts.slice(1, visiblePosts).map((post) => {
+              if (!post.mainImage) return null;
+
+              return (
+                <BlogCard
+                  key={post._id}
+                  image={urlFor(post.mainImage).width(600).url()}
+                  title={post.title}
+                  excerpt={post.excerpt}
+                  author={post.author || "Discipline Fitness"}
+                  date={new Date(post.publishedAt).toLocaleDateString()}
+                  link={`/blog/${post.slug.current}`}
+                />
+              );
+            })}
           </div>
 
-          {/* Load More */}
-          {visiblePosts < blogPosts.length && (
+          {/* LOAD MORE */}
+          {visiblePosts < posts.length && (
             <div className="mt-12 text-center">
               <Button variant="outline" size="lg" onClick={loadMore}>
                 Load More Articles
@@ -111,9 +102,6 @@ const Blog = () =>
           )}
         </div>
       </section>
-
-      
-     
     </div>
   );
 };

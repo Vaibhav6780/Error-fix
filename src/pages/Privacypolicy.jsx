@@ -4,7 +4,7 @@ import { Button } from '../components/ui/Button.jsx';
 
 const PrivacyPolicy = () => {
   useEffect(() => {
-    document.title = "Privacy Policy — Discipline Fitness Coach";
+    document.title = "Privacy Policy | Discipline Fitness Coach"; 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute(
@@ -22,9 +22,9 @@ const PrivacyPolicy = () => {
     <div className="min-h-screen bg-background">
       
       <main className="py-16">
-        <div className="container mx-auto max-w-3xl px-4">
+        <div className="layout-wrapper px-4">
           {/* Header */}
-          {/* <header className="mb-12 text-center">
+          <header className="mb-12 text-center">
             <h1 className="mb-4 text-4xl font-bold uppercase tracking-wider text-foreground md:text-5xl">
               PRIVACY POLICY
             </h1>
@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
               <p><strong>Effective Date:</strong> 23 October 2025</p>
               <p><strong>Jurisdiction:</strong> Queensland, Australia</p>
             </div>
-          </header> */}
+          </header>
 
           {/* Content */}
           <article className="space-y-8 text-sm leading-relaxed text-foreground">

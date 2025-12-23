@@ -100,9 +100,109 @@ h1, h2, h3, h4, h5, h6 {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
+/* =====================================================
+   PTMINDER CLIENT LOGIN – FULL OVERRIDE (PRODUCTION)
+   ===================================================== */
+
+
+
+   #ptminder-client-login {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+}
+
+#ptminder-client-login {
+  font-family: "Inter", system-ui, sans-serif;
+  color: hsl(var(--foreground));
+}
+
+/* LABELS */
+#ptminder-client-login label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: hsl(var(--foreground));
+}
+
+/* INPUT WRAPPER FIX */
+#ptminder-client-login div {
+  margin-bottom: 14px !important;
+}
+
+/* PLACEHOLDER COLOR FIX (IMPORTANT) */
+#ptminder-client-login input::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 1 !important;
+}
+
+/* FOCUS STATE */
+#ptminder-client-login input:focus {
+  outline: none !important;
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.25) !important;
+}
+
+/* SIGN IN BUTTON */
+#ptminder-client-login input[type="submit"] {
+  width: 100% !important;
+  margin-top: 10px !important;
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  font-weight: 600 !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease;
+}
+
+#ptminder-client-login input[type="submit"]:hover {
+  opacity: 0.9 !important;
+}
+
+/* CHECKBOX ROW FIX */
+#ptminder-client-login input[type="checkbox"] {
+  margin-right: 8px !important;
+  transform: scale(1.1);
+}
+
+/* KEEP ME LOGGED IN TEXT */
+#ptminder-client-login span,
+#ptminder-client-login small {
+  font-size: 13px !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* SIGN UP + FORGOT PASSWORD LINKS */
+#ptminder-client-login a {
+  color: hsl(var(--primary)) !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+}
+
+#ptminder-client-login a:hover {
+  text-decoration: underline !important;
+}
+
+/* CENTER ALIGN BOTTOM LINKS */
+#ptminder-client-login p {
+  text-align: center !important;
+  margin-top: 12px !important;
+}
+
 
 @layer base {
   body {
     @apply bg-background text-foreground;
+     
+  }
+}
+@layer utilities {
+  .layout-wrapper {
+    @apply max-w-[1280px] mx-auto px-4;
   }
 }

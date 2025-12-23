@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ClientLogin() {
   const [scriptLoaded, setScriptLoaded] = useState(false);
@@ -7,57 +7,50 @@ export default function ClientLogin() {
     "https://ptminder.com/website/extform/?guid=mJ2YsajlytrXyM8=&st[]=sign_up&st[]=forgot_password&st[]=keep_logged";
 
   useEffect(() => {
-    // Check if script already exists
-    const existing = document.querySelector(`script[src="${PTMINDER_SCRIPT_URL}"]`);
+    const existing = document.querySelector(
+      `script[src="${PTMINDER_SCRIPT_URL}"]`
+    );
 
     if (existing) {
-      existing.addEventListener("load", () => setScriptLoaded(true), { once: true });
+      setScriptLoaded(true);
       return;
     }
 
-    // Create new script tag
-    const s = document.createElement("script");
-    s.type = "text/javascript";
-    s.src = PTMINDER_SCRIPT_URL;
-    s.async = true;
-
-    s.onload = () => {
-      setScriptLoaded(true);
-      console.log("PTminder script loaded");
-    };
-
-    s.onerror = () => {
-      console.error("Failed to load PTminder script");
-    };
-
-    document.head.appendChild(s);
+    const script = document.createElement("script");
+    script.src = PTMINDER_SCRIPT_URL;
+    script.async = true;
+    script.onload = () => setScriptLoaded(true);
+    document.head.appendChild(script);
   }, []);
 
-  useEffect(() => {
-    if (!scriptLoaded) return;
-
-    setTimeout(() => {
-      const container = document.getElementById("ptminder-client-login");
-      if (!container || container.children.length === 0) {
-        console.warn("PTminder script loaded but form not rendered yet.");
-      } else {
-        console.log("PTminder rendered successfully.");
-      }
-    }, 600);
-  }, [scriptLoaded]);
-
   return (
-    <div className="min-h-screen bg-background py-20 " >
-      <div className="container mx-auto px-4 ">
-        <h1 className="mb-6 text-3xl font-bold">Client Login</h1>
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      {/* Card */}
+      <div className="w-full max-w-md rounded-3xl bg-card/80 backdrop-blur-xl border border-border shadow-[var(--shadow-elevated)] p-8">
+        
+        {/* Header */}
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15">
+            🔐
+          </div>
+          <h1 className="text-3xl font-heading text-foreground">
+            Client Login
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Access your PTminder portal
+          </p>
+        </div>
 
-        <p className="mb-4 text-muted-foreground">
-          Use the login form below to access your PTminder portal:
-        </p>
+        {/* Form */}
+        <div className="ptminder-wrapper">
+          <div id="ptminder-client-login" />
+        </div>
 
-        {/* PTminder injects login here */}
-        <div id="ptminder-client-login"></div>
-         
+        {!scriptLoaded && (
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            Loading secure login…
+          </p>
+        )}
       </div>
     </div>
   );

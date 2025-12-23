@@ -103,9 +103,8 @@ const scrollToContact = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      
       <section className="border-b border-border py-8">
-        <div className="container mx-auto px-4">
+        <div className="   layout-wrapper ">
           <div className="grid items-start gap-8 lg:grid-cols-2">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm text-primary">
@@ -212,12 +211,34 @@ const scrollToContact = () => {
             </div>
           </div>
         </div>
+        <section className="border-t border-border bg-card/50 py-16">
+                <div className=" layout-wrapper">
+                  <h2 className="mb-8 text-center text-3xl font-bold text-foreground">
+                    Frequently Asked <span className="text-primary">Questions</span>
+                  </h2>
+                  <div className="space-y-4">
+                    {faqs.map((faq, index) => (
+                      <div key={index} className="rounded-2xl border border-border bg-card shadow-[var(--shadow-elevated)]">
+                        <button
+                          onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                          className="flex w-full items-center justify-between p-4 text-left"
+                          aria-expanded={openFaq === index}
+                        >
+                          <span className="font-semibold text-foreground">{faq.question}</span>
+                          {openFaq === index ? <ChevronUp className="h-5 w-5 text-primary" /> : <ChevronDown className="h-5 w-5 text-muted-foreground" />}
+                        </button>
+                        {openFaq === index && (
+                          <div className="border-t border-border px-4 py-3">
+                            <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
       </section>
-     <Contact/>
-
-      
-
-      
+ 
     </div>
   );
 };

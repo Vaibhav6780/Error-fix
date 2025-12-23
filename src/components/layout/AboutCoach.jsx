@@ -1,4 +1,4 @@
-// AboutCoach.jsx
+
 import AboutThomas from "../../assets/AboutThomass.png";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
@@ -9,7 +9,7 @@ function AboutCoach() {
       className="bg-background py-20"
       aria-labelledby="about-coach-heading"
     >
-      <div className="container mx-auto px-4">
+      <div className="layout-wrapper">
         <div className="grid items-center gap-10 md:grid-cols-2">
           {/* LEFT: Text content */}
           <div className="order-2 md:order-1">
@@ -40,26 +40,9 @@ function AboutCoach() {
 
             {/* Social links */}
             <div className="flex flex-wrap items-center gap-4 mt-4">
+             
               <a
-                href="#"
-                className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-5 h-5" /> <span className="sr-only">Facebook</span>
-                <span className="hidden sm:inline">Facebook</span>
-              </a>
-
-              <a
-                href="#"
-                className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-5 h-5" /> <span className="sr-only">Twitter</span>
-                <span className="hidden sm:inline">X</span>
-              </a>
-
-              <a
-                href="#"
+                href="https://www.linkedin.com/in/disciplinefitnesscoach/"
                 className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
                 aria-label="LinkedIn"
               >
@@ -68,19 +51,29 @@ function AboutCoach() {
               </a>
 
               <a
-                href="#"
+                href="https://www.instagram.com/disciplinefitnesscoach/"
                 className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" /> <span className="sr-only">Instagram</span>
                 <span className="hidden sm:inline">Instagram</span>
               </a>
+               <a
+                href="https://www.facebook.com/DisciplineFitnessCoach/"
+                className="flex items-center gap-2 text-foreground/80 hover:text-primary transition"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" /> <span className="sr-only">Facebook</span>
+                <span className="hidden sm:inline">Facebook</span>
+              </a>
+
+
             </div>
 
             {/* CTA */}
             <div className="mt-8">
               <a
-                href="#"
+                href="/about"
                 className="inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow transition hover:bg-primary/90"
                 aria-label="About Me"
               >

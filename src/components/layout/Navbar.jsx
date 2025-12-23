@@ -33,7 +33,7 @@ export default function Navbar() {
       doScroll();
     } else {
       navigate("/");
-      // small delay for component mount before scrolling
+      
       setTimeout(doScroll, 161);
     }
     setMobileMenuOpen(false);

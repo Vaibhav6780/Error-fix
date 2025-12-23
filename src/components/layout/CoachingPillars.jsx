@@ -43,7 +43,7 @@ function CoachingPillars (){
 
   return (
     <section id="coaching" className="bg-background py-20">
-      <div className="container mx-auto px-4">
+      <div className="layout-wrapper">
         <div className="mb-12 text-center">
           <h2 className="mb-4 text-4xl font-bold sm:text-5xl">
             Our Holistic <span className="text-primary">Coaching Pillars</span>

@@ -4,8 +4,9 @@ import PricingSection from "../components/layout/PricingSection.jsx";
 
 export default function PersonalTraining() {
   useEffect(() => {
-    document.title = "Personal Training — Discipline Fitness Coach";
+    document.title = "Personal Training | Discipline Fitness Coach";
   }, []);
+  
   return (
     <div>
       <section className="-mt-12">

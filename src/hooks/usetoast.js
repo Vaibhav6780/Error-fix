@@ -1,7 +1,4 @@
 import * as React from "react";
-
-// NOTE: removed `import type ...` because those were TypeScript-only types.
-
 const TOAST_LIMIT = 1;
 const TOAST_REMOVE_DELAY = 1000000;
 

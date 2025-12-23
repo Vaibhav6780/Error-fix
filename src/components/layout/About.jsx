@@ -3,7 +3,7 @@ import { Award } from "lucide-react";
 const About = () => {
   return (
     <section id="about" className="py-20">
-      <div className="container mx-auto px-4">
+      <div className="layout-wrapper">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-12 text-center text-4xl font-bold sm:text-5xl">
             Thomas Farrell: The{" "}
@@ -39,7 +39,7 @@ const About = () => {
                 <div className="text-center">
                   <div className="mb-2 text-5xl font-bold text-primary">10+</div>
                   <div className="text-xl font-semibold">Years of Experience</div>
-                  <div className="mt-2 text-sm text-muted-foreground italic ">
+                  <div className="mt-2 text-sm text-muted-foreground italic   ">
                     Dedicated to holistic transformation
                   </div>
                 </div>
